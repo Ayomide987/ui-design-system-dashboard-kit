@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Demo — UI Design System Kit (Lab, fictional data)</title>
+<meta name="description" content="Composed dashboard built only from the UI kit components. All data is fictional sample data. Lab project by Ayomide Titus Alonge.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="js/kit.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="dashboard">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">AA · UI Kit <span class="badge badge--warning">Lab</span></a>
+    <nav class="side-nav" aria-label="Dashboard">
+      <a class="side-link" href="dashboard.html" aria-current="page">Overview</a>
+      <a class="side-link" href="index.html#components">Components</a>
+      <a class="side-link" href="index.html#table-h">Data table</a>
+      <a class="side-link" href="index.html#forms-h">Forms</a>
+      <a class="side-link" href="index.html">Gallery home</a>
+    </nav>
+    <div class="card">
+      <div class="row"><span class="avatar" aria-hidden="true">AA</span>
+      <div><strong>Ayomide Alonge</strong><p class="muted small">Demo workspace</p></div></div>
+      <button class="btn btn--secondary btn--sm" type="button" data-theme-toggle aria-pressed="false">☾ Dark theme</button>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb">
+      <li><a href="index.html">UI Kit</a></li>
+      <li aria-current="page">Dashboard demo</li>
+    </ol></nav>
+    <div class="main-head">
+      <div>
+        <p class="eyebrow">Composed from the kit · fictional sample data</p>
+        <h1>Overview</h1>
+        <p class="muted">Every element on this page is a gallery component — no page-specific styling beyond layout. All numbers are invented for demonstration.</p>
+      </div>
+      <div class="row">
+        <button class="btn btn--secondary" type="button" data-toast="Export is a demo action — no file was created.">Export</button>
+        <button class="btn" type="button" data-open-modal>New project</button>
+      </div>
+    </div>
+
+    <section class="grid grid--3" aria-label="Key metrics (fictional)">
+      <article class="card"><p class="kpi-label">Active projects</p><p class="kpi-value">24</p>
+        <span class="badge badge--success">▲ 12% vs last month</span></article>
+      <article class="card"><p class="kpi-label">Tasks completed</p><p class="kpi-value">1,284</p>
+        <span class="badge badge--success">▲ 8% vs last month</span></article>
+      <article class="card"><p class="kpi-label">Open issues</p><p class="kpi-value">17</p>
+        <span class="badge badge--warning">3 need attention</span></article>
+      <article class="card"><p class="kpi-label">Avg. response time</p><p class="kpi-value">2.4h</p>
+        <span class="badge badge--info">Within target</span></article>
+      <article class="card"><p class="kpi-label">Onboarding progress</p><p class="kpi-value">68%</p>
+        <div class="progress" role="progressbar" aria-label="Onboarding progress" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:68%"></div></div></article>
+      <article class="card"><p class="kpi-label">System status</p><p class="kpi-value">Operational</p>
+        <span class="badge badge--success">All demo services up</span></article>
+    </section>
+
+    <section class="section card" aria-labelledby="chart-h">
+      <h2 id="chart-h">Weekly activity (fictional)</h2>
+      <p class="muted">Bars = tasks created per day. Line = tasks completed per day. Drawn as inline SVG from the data below; a data table alternative follows for screen-reader and low-vision users.</p>
+      <div id="chart" role="img" aria-label="Bar and line chart of fictional weekly tasks. Monday to Sunday, created values range 18 to 42, completed values range 14 to 39. Full values are in the data table below."></div>
+      <details>
+        <summary>Chart data table (accessible alternative)</summary>
+        <div class="table-wrap">
+          <table class="table" id="chart-table">
+            <caption>Fictional weekly tasks created and completed</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col">Created</th><th scope="col">Completed</th></tr></thead>
+            <tbody id="chart-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" aria-labelledby="activity-h">
+      <h2 id="activity-h">Recent activity</h2>
+      <form class="filters" id="activity-filters">
+        <div class="field">
+          <label class="label" for="filter-search">Search activity</label>
+          <input class="input" id="filter-search" type="search" placeholder="Project, person or action…">
+        </div>
+        <div class="field">
+          <label class="label" for="filter-status">Status</label>
+          <select class="select" id="filter-status">
+            <option value="">All statuses</option><option>Done</option><option>In progress</option><option>Blocked</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="filter-owner">Owner</label>
+          <select class="select" id="filter-owner">
+            <option value="">All owners</option><option>Adaeze</option><option>Tunde</option><option>Funmi</option><option>Chidi</option>
+          </select>
+        </div>
+      </form>
+      <div class="table-wrap">
+        <table class="table" id="activity-table">
+          <caption>Recent activity (fictional sample data)</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="0">Project <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="1">Action <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="2">Owner <span aria-hidden="true">↕</span></button></th>
+            <th scope="col">Status</th>
+            <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="4">Hours <span aria-hidden="true">↕</span></button></th>
+          </tr></thead>
+          <tbody id="activity-body"></tbody>
+        </table>
+        <div class="empty-state" id="activity-empty" hidden>
+          <p><strong>No activity matches these filters.</strong></p>
+          <p>Try a different search term or clear a filter.</p>
+        </div>
+      </div>
+      <p class="small muted" id="activity-status" aria-live="polite"></p>
+      <nav class="pagination" id="activity-pager" aria-label="Activity pages"></nav>
+    </section>
+  </main>
+</div>
+<footer class="footer">Dashboard demo — lab project by Ayomide Titus Alonge, Ibadan, Nigeria. All data on this page is fictional.</footer>
+
+<div class="modal-backdrop" id="demo-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <h2 id="modal-title">Create demo project</h2>
+    <p class="muted" id="modal-desc">Focus is trapped here; Esc closes and returns focus. Lab demo — nothing is created.</p>
+    <div class="field">
+      <label class="label" for="modal-name">Project name</label>
+      <input class="input" id="modal-name" type="text" placeholder="e.g. Website refresh">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn--secondary" type="button" data-close-modal>Cancel</button>
+      <button class="btn" type="button" data-close-modal data-toast="Demo only — no project was created.">Create</button>
+    </div>
+  </div>
+</div>
+<div class="toast-region" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Design System + Dashboard Kit — Component Gallery (Lab)</title>
+<meta name="description" content="Zero-dependency vanilla HTML/CSS/JS design system by Ayomide Titus Alonge: tokens, accessible components, light/dark themes. Lab project.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="js/kit.js" defer></script>
+<script src="js/gallery.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">AA · UI Kit <span class="badge badge--warning">Lab</span></a>
+  <div class="header-actions">
+    <a class="btn btn--secondary btn--sm" href="dashboard.html">Open dashboard demo</a>
+    <button class="btn btn--ghost btn--sm" type="button" data-theme-toggle aria-pressed="false">☾ Dark theme</button>
+  </div>
+</header>
+<main class="container" id="main">
+  <nav aria-label="Breadcrumb"><ol class="breadcrumb">
+    <li><a href="index.html">Portfolio labs</a></li>
+    <li><a href="index.html">Frontend / UI-UX</a></li>
+    <li aria-current="page">Design system gallery</li>
+  </ol></nav>
+  <section class="hero">
+    <p class="eyebrow">Lab project · Frontend / UI-UX track</p>
+    <h1>UI Design System + Dashboard Kit</h1>
+    <p class="muted">A zero-dependency, framework-free design system: design tokens, light and dark themes, and accessible components built with semantic HTML, CSS custom properties and vanilla JavaScript. Every demo below is live — tab through it, toggle the theme, open the modal, sort the table.</p>
+    <div class="row">
+      <a class="btn" href="dashboard.html">See it composed: dashboard</a>
+      <a class="btn btn--secondary" href="#components">Browse components</a>
+    </div>
+  </section>
+
+  <div class="alert alert--warning" role="note"><div><strong>Honest label:</strong> this is a lab/concept project built to prove frontend and UI/UX fundamentals. Sample data is fictional; no client used this kit.</div></div>
+
+  <section class="section" aria-labelledby="tokens-h">
+    <div class="section-head"><h2 id="tokens-h">Design tokens</h2>
+    <p class="muted">Colour, type scale, spacing, radius, shadow and motion live as CSS custom properties in <code>css/tokens.css</code>. Components consume tokens only — re-theming never touches component CSS.</p></div>
+    <div class="grid grid--3">
+      <div class="card"><div class="token-swatch swatch-primary" aria-hidden="true"></div><p><code>--color-primary</code></p></div>
+      <div class="card"><div class="token-swatch swatch-accent" aria-hidden="true"></div><p><code>--color-accent</code></p></div>
+      <div class="card"><div class="token-swatch swatch-success" aria-hidden="true"></div><p><code>--color-success-bg</code></p></div>
+      <div class="card"><div class="token-swatch swatch-danger" aria-hidden="true"></div><p><code>--color-danger-bg</code></p></div>
+      <div class="card"><p class="kpi-value">Aa</p><p class="muted small">Type scale 1.25 · <code>--text-xs … --text-3xl</code></p></div>
+      <div class="card"><p class="kpi-value">4px</p><p class="muted small">Spacing base · <code>--space-1 … --space-12</code></p></div>
+    </div>
+    <div class="do-dont">
+      <div class="card"><h3>Do</h3><p class="muted">Add a token first, then use it everywhere. Test both themes before shipping a component.</p></div>
+      <div class="card"><h3>Don’t</h3><p class="muted">Hard-code a hex value or pixel spacing inside a component — that is how systems drift.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="components" aria-labelledby="buttons-h">
+    <h2 id="buttons-h">Buttons</h2>
+    <p class="muted">One primary action per view. States: hover, focus-visible, disabled, loading (<code>aria-busy</code>).</p>
+    <div class="demo"><div class="row">
+      <button class="btn" type="button">Primary</button>
+      <button class="btn btn--secondary" type="button">Secondary</button>
+      <button class="btn btn--accent" type="button">Accent</button>
+      <button class="btn btn--danger" type="button">Delete</button>
+      <button class="btn btn--ghost" type="button">Ghost</button>
+      <button class="btn" type="button" disabled>Disabled</button>
+      <button class="btn" type="button" data-loading-demo>Save (loading demo)</button>
+    </div></div>
+    <div class="do-dont">
+      <div class="card"><h3>Do</h3><p class="muted">Verb-first labels: “Save changes”, “Delete project”.</p></div>
+      <div class="card"><h3>Don’t</h3><p class="muted">Two primary buttons side by side, or a disabled button with no explanation nearby.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="forms-h">
+    <h2 id="forms-h">Forms</h2>
+    <p class="muted">Every control has a visible label; errors use <code>aria-invalid</code> + <code>aria-describedby</code> and are announced, not colour-only.</p>
+    <div class="demo">
+      <form id="demo-form" novalidate>
+        <div class="field">
+          <label class="label" for="demo-name">Full name</label>
+          <input class="input" id="demo-name" name="name" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor">
+        </div>
+        <div class="field">
+          <label class="label" for="demo-email">Email address</label>
+          <p class="hint" id="demo-email-hint">Try submitting an invalid address to see the error state.</p>
+          <input class="input" id="demo-email" name="email" type="email" autocomplete="email" aria-describedby="demo-email-hint demo-email-error" aria-invalid="false">
+          <p class="error-text" id="demo-email-error" role="alert" hidden>Enter a valid email address, like name@example.com.</p>
+        </div>
+        <div class="grid grid--2">
+          <div class="field">
+            <label class="label" for="demo-plan">Plan</label>
+            <select class="select" id="demo-plan" name="plan">
+              <option>Starter</option><option>Growth</option><option>Scale</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="demo-disabled">Workspace ID (disabled)</label>
+            <input class="input" id="demo-disabled" type="text" value="ws-demo-001" disabled>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="demo-notes">Notes</label>
+          <textarea class="textarea" id="demo-notes" name="notes" placeholder="Anything the team should know…"></textarea>
+        </div>
+        <fieldset class="field">
+          <legend class="label">Notifications</legend>
+          <label class="check"><input type="checkbox" checked><span>Email me weekly summaries</span></label>
+          <label class="check"><input type="checkbox"><span>Email me product news</span></label>
+          <label class="check"><input type="radio" name="freq" checked><span>Daily digest</span></label>
+          <label class="check"><input type="radio" name="freq"><span>Weekly digest</span></label>
+          <label class="switch"><input type="checkbox" role="switch" checked><span class="switch-track" aria-hidden="true"></span><span>Two-factor authentication</span></label>
+        </fieldset>
+        <button class="btn" type="submit">Validate demo form</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feedback-h">
+    <h2 id="feedback-h">Badges, alerts, avatars, progress, skeletons</h2>
+    <div class="demo">
+      <div class="row">
+        <span class="badge">Neutral</span><span class="badge badge--success">Active</span>
+        <span class="badge badge--warning">Pending</span><span class="badge badge--danger">Failed</span>
+        <span class="badge badge--info">New</span>
+        <span class="avatar" aria-hidden="true">AA</span><span class="avatar avatar--accent" aria-hidden="true">AO</span>
+      </div>
+      <div class="alert" role="status"><div><strong>Info:</strong> a new report is ready.</div></div>
+      <div class="alert alert--success" role="status"><div><strong>Success:</strong> changes saved.</div></div>
+      <div class="alert alert--warning" role="alert"><div><strong>Warning:</strong> usage is at 85% of plan.</div></div>
+      <div class="alert alert--danger" role="alert"><div><strong>Error:</strong> payment failed — update the card to continue.</div></div>
+      <p class="small muted" id="progress-label">Onboarding progress — 68%</p>
+      <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" style="width:68%"></div>
+      </div>
+      <p class="small muted">Skeleton loader (content placeholder, <code>aria-hidden</code>):</p>
+      <div class="grid grid--3" aria-hidden="true">
+        <div class="skeleton" style="height:4.5rem"></div>
+        <div class="skeleton" style="height:4.5rem"></div>
+        <div class="skeleton" style="height:4.5rem"></div>
+      </div>
+      <div class="row">
+        <button class="btn btn--secondary" type="button" data-toast="Saved. This toast dismisses itself or with the × button.">Show toast</button>
+        <button class="btn" type="button" data-open-modal>Open modal</button>
+      </div>
+    </div>
+    <div class="do-dont">
+      <div class="card"><h3>Do</h3><p class="muted">Pair colour with text (“Failed”, “Pending”) so meaning survives colour-vision differences.</p></div>
+      <div class="card"><h3>Don’t</h3><p class="muted">Use a toast for errors the user must act on — use an inline alert instead.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="table-h">
+    <h2 id="table-h">Data table — sorting, pagination, empty state</h2>
+    <p class="muted">Sort buttons are real <code>&lt;button&gt;</code>s in header cells with <code>aria-sort</code>; pagination is keyboard operable. Fictional sample data.</p>
+    <div class="demo">
+      <div class="field">
+        <label class="label" for="table-filter">Filter demo table</label>
+        <input class="input" id="table-filter" type="search" placeholder="Type “zzz” to see the empty state">
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="demo-table">
+          <caption>Demo projects (fictional)</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="0">Project <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="1">Owner <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="2">Tasks <span aria-hidden="true">↕</span></button></th>
+            <th scope="col">Status</th>
+          </tr></thead>
+          <tbody id="demo-table-body"></tbody>
+        </table>
+        <div class="empty-state" id="demo-table-empty" hidden>
+          <p><strong>No projects match.</strong></p>
+          <p>Clear the filter to see all demo projects again.</p>
+        </div>
+      </div>
+      <p class="small muted" id="demo-table-status" aria-live="polite"></p>
+      <nav class="pagination" id="demo-table-pager" aria-label="Demo table pages"></nav>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tabs-h">
+    <h2 id="tabs-h">Tabs &amp; accordion</h2>
+    <p class="muted">Tabs follow the ARIA pattern: arrow keys move, Home/End jump. Accordion buttons expose <code>aria-expanded</code>.</p>
+    <div class="demo">
+      <div class="tabs" role="tablist" aria-label="Kit documentation">
+        <button class="tab" role="tab" id="tab-usage" aria-controls="panel-usage" aria-selected="true" type="button">Usage</button>
+        <button class="tab" role="tab" id="tab-a11y" aria-controls="panel-a11y" aria-selected="false" tabindex="-1" type="button">Accessibility</button>
+        <button class="tab" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1" type="button">Code</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-usage" aria-labelledby="tab-usage">
+        <p class="muted">Link <code>tokens.css</code> then <code>components.css</code>, add <code>kit.js</code>, and compose with the documented classes. No build step.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-a11y" aria-labelledby="tab-a11y" hidden>
+        <p class="muted">Visible focus, AA contrast in both themes, keyboard-operable modal/tabs/table, reduced-motion support, skip link.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+        <p class="muted">Vanilla HTML/CSS/JS only — the same components port cleanly to React/Vue later because state lives in ARIA attributes, not framework internals.</p>
+      </div>
+      <div class="accordion">
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="true" aria-controls="acc-1">Why no framework? <span aria-hidden="true">−</span></button></h3>
+          <div class="accordion-panel" id="acc-1"><p>To prove the fundamentals — semantics, tokens, focus management — that frameworks usually hide.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="acc-2">How is dark mode decided? <span aria-hidden="true">+</span></button></h3>
+          <div class="accordion-panel" id="acc-2" hidden><p>Stored user choice first, then the OS <code>prefers-color-scheme</code>. The toggle persists to localStorage.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="acc-3">What is not included? <span aria-hidden="true">+</span></button></h3>
+          <div class="accordion-panel" id="acc-3" hidden><p>Date pickers, comboboxes and rich text — deliberately out of scope; see README limitations.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cards-h">
+    <h2 id="cards-h">Cards</h2>
+    <div class="grid grid--3">
+      <article class="card"><span class="badge badge--info">Component</span><h3>Standard card</h3><p class="muted">Surface, border, small shadow. For grouped content.</p></article>
+      <article class="card card--raised"><span class="badge badge--success">Raised</span><h3>Raised card</h3><p class="muted">Stronger shadow for emphasis or overlays.</p></article>
+      <article class="card"><p class="kpi-label">KPI card</p><p class="kpi-value">₦0</p><p class="muted small">Fictional value — dashboard uses clearly labelled sample data.</p></article>
+    </div>
+  </section>
+</main>
+<footer class="footer">UI Design System + Dashboard Kit — lab project by Ayomide Titus Alonge, Ibadan, Nigeria. Sample data is fictional.</footer>
+
+<div class="modal-backdrop" id="demo-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <h2 id="modal-title">Delete demo project?</h2>
+    <p class="muted" id="modal-desc">This modal traps focus, closes with Esc or the backdrop, and returns focus to the button that opened it. Nothing is actually deleted — lab demo.</p>
+    <div class="field">
+      <label class="label" for="modal-confirm">Type DELETE to confirm (demo)</label>
+      <input class="input" id="modal-confirm" type="text" autocomplete="off">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn--secondary" type="button" data-close-modal>Cancel</button>
+      <button class="btn btn--danger" type="button" data-close-modal data-toast="Demo only — nothing was deleted.">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast-region" aria-live="polite"></div>
+</body>
+</html>
